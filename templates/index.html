@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Recommender System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<style>
+    .text{
+        color: white;
+    }
+</style>
+<body style="background-color: black;">
+    <nav class="navbar" style="background-color:aqua;">
+        <p class="navbar-brand">My Book Recommender</p>
+        <ul class="nav navbar-nav">
+            <a href="/"><li style="color: black; background-color: white;">Home</li></a>
+            <a href="/recommend"><li style="color: black; background-color: white;">Recommend</li></a>
+            <a href=""><li style="color: black; background-color: white;">Contact</li></a>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="text" style="margin-top: 30px;">Top 50 Books</h2>
+            </div>
+
+            {% for i in range(book_name|length)%}
+                <div class="col-md-3" style="margin-top: 40px;">
+                    <div class="card">
+                        <div class="card-body">
+                            <img class="card-img-top" src="{{image[i]}}" alt="" width="10px" height="200px">
+                        </div>
+                    </div>
+                    <h5 class="text">{{book_name[i]}}</h5>
+                    <p class="text">{{author[i]}}</p>
+                    <p class="text">Votes- {{votes[i]}}</p>
+                    <p class="text">Rating- {{ratings[i]}}</p>
+                </div>
+            {% endfor %}
+
+            
+
+        </div>
+    </div>
+</body>
+</html>
